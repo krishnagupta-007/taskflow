@@ -53,10 +53,13 @@ jobs:
           go-version: '1.25.0'
           cache: true
 
-      - name: Download and verify dependencies
+      - name: Resolve and verify dependencies
         run: |
-          go mod download
+          go mod tidy
           go mod verify
+          echo '--- BEGIN GENERATED GO.SUM ---'
+          cat go.sum
+          echo '--- END GENERATED GO.SUM ---'
 
       - name: Format Go sources
         run: |
