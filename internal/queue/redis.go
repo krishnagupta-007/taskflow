@@ -21,7 +21,7 @@ func New(addr, password string, db int, lease time.Duration) *Queue {
 
 var enqueueScript = redis.NewScript(`
 local id = ARGV[1]
-if redis.call('ZSCORE', KEYS[2], id) then return 0 end
+if redis.call('ZSCORE', KEYS[1], id) or redis.call('ZSCORE', KEYS[2], id) then return 0 end
 redis.call('ZADD', KEYS[1], tonumber(ARGV[2]), id)
 return 1
 `)
