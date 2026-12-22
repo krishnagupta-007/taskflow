@@ -37,7 +37,7 @@ PostgreSQL is the source of truth for job records. Redis coordinates ready jobs,
 - Concurrent worker pool using Go goroutines.
 - Redis-backed scheduling with atomic Lua-based claims.
 - PostgreSQL persistence for job state and payloads.
-- Idempotent submission through the `Idempotency-Key` header.
+- Required idempotency key on submissions, allowing safe client retries and recovery of pending queue writes.
 - Exponential retry delays (2, 4, 8... seconds, capped at 256 seconds).
 - Dead Letter Queue after the configured maximum attempts.
 - Lease-based recovery for jobs abandoned by a crashed worker.
@@ -82,6 +82,7 @@ The demo processor supports a `fail` field so retry and DLQ behavior can be obse
 ```bash
 curl http://localhost:8080/api/v1/jobs \
   -H 'Content-Type: application/json' \
+  -H 'Idempotency-Key: demo-failure-001' \
   -d '{"task_type":"demo_failure","payload":{"fail":true}}'
 ```
 
