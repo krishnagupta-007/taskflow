@@ -17,6 +17,8 @@ jobs:
   verify:
     name: Verify Go project
     runs-on: ubuntu-latest
+    env:
+      GOTOOLCHAIN: local
     services:
       postgres:
         image: postgres:16
@@ -48,12 +50,12 @@ jobs:
       - name: Set up Go
         uses: actions/setup-go@v5
         with:
-          go-version: '1.23.0'
+          go-version: '1.25.0'
           cache: true
 
-      - name: Resolve and verify dependencies
+      - name: Download and verify dependencies
         run: |
-          go mod tidy
+          go mod download
           go mod verify
 
       - name: Format Go sources
