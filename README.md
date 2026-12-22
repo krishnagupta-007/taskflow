@@ -297,7 +297,7 @@ taskflow/
 │   ├── queue/            # Redis scheduling and atomic claim scripts
 │   ├── store/            # PostgreSQL persistence
 │   └── worker/           # Worker pool and demo processor
-├── migrations/           # SQL schema migration
+│   └── store/schema.sql  # Embedded PostgreSQL schema
 ├── .github/workflows/    # Continuous integration
 ├── .env.example
 ├── Dockerfile
