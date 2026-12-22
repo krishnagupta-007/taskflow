@@ -12,7 +12,6 @@ RUN apk add --no-cache ca-certificates tzdata && addgroup -S taskflow && adduser
 WORKDIR /app
 COPY --from=builder /out/api /app/api
 COPY --from=builder /out/worker /app/worker
-COPY migrations /app/migrations
 USER taskflow
 EXPOSE 8080
 ENTRYPOINT ["/app/api"]
