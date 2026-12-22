@@ -69,8 +69,8 @@ func (h *Handler) create(c *gin.Context) {
 		return
 	}
 	key := strings.TrimSpace(c.GetHeader("Idempotency-Key"))
-	if len(key) > 200 {
-		c.JSON(http.StatusBadRequest, gin.H{"error": "Idempotency-Key must be 200 characters or fewer"})
+	if key == "" || len(key) > 200 {
+		c.JSON(http.StatusBadRequest, gin.H{"error": "Idempotency-Key is required and must be 200 characters or fewer"})
 		return
 	}
 	job := domain.Job{ID: uuid.New(), TaskType: req.TaskType, Payload: req.Payload, MaxAttempts: h.MaxAttempts, IdempotencyKey: key}
@@ -81,7 +81,7 @@ func (h *Handler) create(c *gin.Context) {
 		c.JSON(http.StatusInternalServerError, gin.H{"error": "could not persist job"})
 		return
 	}
-	if created {
+	if created || saved.Status == domain.StatusQueued || saved.Status == domain.StatusRetrying {
 		if err := h.Queue.Enqueue(ctx, saved.ID); err != nil {
 			c.JSON(http.StatusServiceUnavailable, gin.H{"error": "job saved but queue unavailable; retry with the same Idempotency-Key"})
 			return
