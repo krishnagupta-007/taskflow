@@ -295,9 +295,10 @@ taskflow/
 │   ├── config/           # Environment-based configuration
 │   ├── domain/           # Job model, states, and retry policy
 │   ├── queue/            # Redis scheduling and atomic claim scripts
-│   ├── store/            # PostgreSQL persistence
+│   ├── store/
+│   │   ├── postgres.go   # PostgreSQL persistence
+│   │   └── schema.sql    # Embedded PostgreSQL schema
 │   └── worker/           # Worker pool and demo processor
-│   └── store/schema.sql  # Embedded PostgreSQL schema
 ├── .github/workflows/    # Continuous integration
 ├── .env.example
 ├── Dockerfile
